@@ -1,0 +1,64 @@
+---
+import '../styles/inner.css';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Art from '../components/Art.astro';
+import Cta from '../components/Cta.astro';
+import Licences from '../components/Licences.astro';
+import { company } from '../config/company';
+import { services } from '../data/services';
+import { partners } from '../data/partners';
+import { breadcrumbs, organization } from '../lib/seo';
+const path = '/about/';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path }];
+---
+<Base path={path} title="About Tenex Engineering"
+  description="Tenex Engineering Limited is an electrical and building engineering company off Mombasa Road, Nairobi, covering electrical installation, lifts, generators and solar."
+  schema={[organization(), breadcrumbs(crumbs)]}>
+<main id="main" class="pg">
+  <PageHero crumbs={crumbs} title="About Tenex" lede="An electrical and building engineering company in Nairobi." art="visit" alt="An engineer in a hard hat taking notes on a site visit" />
+
+  <section class="blk ab">
+    <h2>Who we are</h2>
+    <div class="cols">
+      <p class="ser big">{company.name} works on the systems that keep a building running: its wiring, its lifts, its backup power and its solar.</p>
+      <p>Because one team handles all of them, the electrical work, the lift, the generator and the solar are planned together instead of by separate contractors. Our office is at {company.address.street}, {company.address.locality}.</p>
+    </div>
+  </section>
+
+  <section class="blk caps">
+    <h2>What we work on</h2>
+    <ul>{services.map((s) => <li data-lit><a href={`/services/${s.slug}/`}><span class="ser">{s.name}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></li>)}</ul>
+  </section>
+
+  <section class="blk appr">
+    <h2>How we deliver a job</h2>
+    <ol>
+      <li data-lit><span class="n sm">(01)</span><h3 class="ser">Start with the building</h3><p>We visit and find out what the building really needs, not what a catalogue suggests.</p></li>
+      <li data-lit><span class="n sm">(02)</span><h3 class="ser">Agree it on paper</h3><p>You see the drawings and a clear quote before any work starts.</p></li>
+      <li data-lit><span class="n sm">(03)</span><h3 class="ser">Install and test</h3><p>Our engineers fit it, wire it and test it before handover.</p></li>
+      <li data-lit><span class="n sm">(04)</span><h3 class="ser">Look after it</h3><p>We come back, so it keeps working.</p></li>
+    </ol>
+  </section>
+
+  <section class="blk safe dark">
+    <h2>Safety and quality</h2>
+    <p class="ser">Electrical and lift work is done by trained engineers, planned before it starts and tested before handover.</p>
+  </section>
+
+  <Licences />
+
+  <section class="blk brands"><h2>Manufacturers we work with</h2><ul>{partners.map((p) => <li><span class="cap">{p.name}</span><span class="sm">{p.field}</span></li>)}</ul></section>
+
+  <section class="blk ct">
+    <h2>Find us</h2>
+    <ul class="rows">
+      <li><a href={`tel:${company.phone}`}><span>Call</span><b class="ser">{company.phoneDisplay}</b></a></li>
+      <li><a href={`mailto:${company.email}`}><span>Email</span><b class="ser">{company.email}</b></a></li>
+      <li><a href={company.mapsUrl} target="_blank" rel="noopener"><span>Visit</span><b class="ser">{company.address.street}, {company.address.locality}</b></a></li>
+      <li><div><span>Post</span><b class="ser">{company.postalFull}</b></div></li>
+    </ul>
+  </section>
+  <Cta />
+</main>
+</Base>

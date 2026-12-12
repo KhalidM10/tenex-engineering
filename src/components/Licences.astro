@@ -1,0 +1,27 @@
+---
+/** Renders only verified, published, unexpired licences. With none, it renders nothing at all. */
+import { publishedLicences } from '../data/licences';
+const items = publishedLicences();
+const fmt = (d?: string) => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+---
+{items.length > 0 && (
+  <section class="blk lic" id="licences">
+    <h2>Licences</h2>
+    <div class="pts">
+      {items.map((l) => (
+        <article class="pt">
+          <i></i><i></i><i></i><i></i>
+          <h3>{l.authority}</h3>
+          <p class="ser">{l.type}</p>
+          <dl>
+            <div><dt>Number</dt><dd>{l.number}</dd></div>
+            {l.category && <div><dt>Class</dt><dd>{l.category}</dd></div>}
+            {l.scope && <div><dt>Scope</dt><dd>{l.scope}</dd></div>}
+            {l.validUntil && <div><dt>Valid until</dt><dd>{fmt(l.validUntil)}</dd></div>}
+          </dl>
+          <p class="lk">{l.verifyUrl && <a href={l.verifyUrl} target="_blank" rel="noopener">Check the register</a>}{l.document && <a href={l.document}>View document</a>}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

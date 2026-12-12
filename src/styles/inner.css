@@ -1,0 +1,5 @@
+/* Inner pages: shared base, menu and quote sheet, footer, then inner layouts. */
+@import "./home/01-base.css";
+@import "./home/02-menu-quote.css";
+@import "./home/06-footer.css";
+@import "./site.css";

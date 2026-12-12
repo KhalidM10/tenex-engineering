@@ -1,0 +1,58 @@
+---
+import '../styles/inner.css';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { company } from '../config/company';
+import { services } from '../data/services';
+import { breadcrumbs, organization } from '../lib/seo';
+const path = '/request-quote/';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Request a quote', path }];
+const types = ['New installation', 'Maintenance and servicing', 'Engineering upgrade', 'Equipment replacement', 'Site assessment', 'Tender or procurement enquiry', 'General technical consultation'];
+---
+<Base path={path} title="Request a quote"
+  description="Request a quote from Tenex Engineering for electrical installation, lifts, generators, solar PV, solar water heating or other electrical engineering work."
+  schema={[organization(), breadcrumbs(crumbs)]}>
+<main id="main" class="pg">
+  <PageHero crumbs={crumbs} title="Request a quote" lede="Tell us about the building and the job." art="plan" alt="Hands drawing a building plan" tight />
+  <section class="blk qf2 dark">
+    <form id="rq" novalidate data-wa={company.whatsapp} data-email={company.email}>
+      <div id="errs" class="errs" role="alert" tabindex="-1" hidden><h2 class="sm">Please check these fields</h2><ul></ul></div>
+      <p class="req"><span aria-hidden="true">*</span> Required</p>
+      <fieldset>
+        <legend class="cap">You</legend>
+        <div class="f"><label for="f-name">Full name <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required maxlength="100"><p class="er" id="f-name-e"></p></div>
+        <div class="f"><label for="f-email">Email <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160"><p class="er" id="f-email-e"></p></div>
+        <div class="f"><label for="f-phone">Phone <span aria-hidden="true">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" inputmode="tel"><p class="er" id="f-phone-e"></p></div>
+        <div class="f"><label for="f-company">Company <span class="opt">(optional)</span></label><input id="f-company" name="company" autocomplete="organization" maxlength="120"></div>
+      </fieldset>
+      <fieldset>
+        <legend class="cap">The job</legend>
+        <div class="f"><label for="f-service">Service <span aria-hidden="true">*</span></label><select id="f-service" name="service" required><option value="">Choose a service</option>{services.map((s) => <option value={s.formValue} data-slug={s.slug}>{s.name}</option>)}</select><p class="er" id="f-service-e"></p></div>
+        <div class="f"><label for="f-type">Type of enquiry <span aria-hidden="true">*</span></label><select id="f-type" name="type" required><option value="">Choose one</option>{types.map((t) => <option>{t}</option>)}</select><p class="er" id="f-type-e"></p></div>
+        <div class="f"><label for="f-loc">Where is the building? <span aria-hidden="true">*</span></label><input id="f-loc" name="location" required maxlength="120" placeholder="Four floors in Syokimau"><p class="er" id="f-loc-e"></p></div>
+        <div class="f"><label for="f-desc">Tell us about the job <span aria-hidden="true">*</span></label><textarea id="f-desc" name="description" required minlength="10" maxlength="3000" rows="6"></textarea><p class="er" id="f-desc-e"></p></div>
+      </fieldset>
+      <fieldset class="rad">
+        <legend class="cap">How should we reply? <span class="opt">(optional)</span></legend>
+        <label><input type="radio" name="contact" value="Phone"><span>Phone</span></label>
+        <label><input type="radio" name="contact" value="Email"><span>Email</span></label>
+        <label><input type="radio" name="contact" value="WhatsApp"><span>WhatsApp</span></label>
+      </fieldset>
+      <p class="pn">We use these details only to reply to this enquiry and prepare a quote. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+      <div class="send">
+        <button class="pill o" type="submit">Check and send</button>
+      </div>
+      <div id="ready" class="ready" hidden tabindex="-1">
+        <h2 class="cap">Ready to send</h2>
+        <p class="ser">Choose how to send it. Your message opens in WhatsApp or your email app, and nothing is sent until you press send there.</p>
+        <div class="acts"><a class="pill o" id="rq-wa" target="_blank" rel="noopener" href={company.whatsapp}>Send on WhatsApp</a><a class="pill w" id="rq-em" href={`mailto:${company.email}`}>Send by email</a></div>
+      </div>
+    </form>
+  </section>
+  <section class="blk alt">
+    <h2>Or just call</h2>
+    <p class="ser"><a class="u" href={`tel:${company.phone}`}>{company.phoneDisplay}</a></p>
+  </section>
+</main>
+<script slot="end" is:inline src="/js/quote.js"></script>
+</Base>

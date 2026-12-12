@@ -1,0 +1,8 @@
+/* Homepage: the approved order, then shared additions. Order matters. */
+@import "./home/01-base.css";
+@import "./home/02-menu-quote.css";
+@import "./home/03-hero-problems.css";
+@import "./home/04-story-who.css";
+@import "./home/05-why-what-go.css";
+@import "./home/06-footer.css";
+@import "./site.css";

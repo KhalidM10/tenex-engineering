@@ -24,6 +24,10 @@ export const company = {
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=ICD+Gate+A+Mombasa+Road+Nairobi',
   /** Production hostname, used for canonical URLs. Not live yet. */
   site: 'https://tenexeng.co.ke',
+  /** Flip to true only after Tenex (and their legal adviser) approve the privacy policy and terms. */
+  legalApproved: false,
+  /** Not supplied yet. Shown as 'to be confirmed' in the draft privacy policy. */
+  retention: '',
   credit: { name: 'Khalid Rabe', url: 'https://maskamyll.com' },
 } as const;
 

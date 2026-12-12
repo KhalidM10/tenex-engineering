@@ -1,21 +1,38 @@
 ---
-/** Shared document shell. SEO metadata is added in phase 7. */
-import bootScript from '../scripts/boot.inline.js?raw';
-interface Props { title: string }
-const { title } = Astro.props;
+/** Shared shell for every page: SEO, logo symbols, header, menu, quote sheet, footer, page transition. */
+import Seo from '../components/Seo.astro';
+import headScript from '../scripts/head.inline.js?raw';
+import defs from '../templates/partials/defs.html?raw';
+import header from '../templates/partials/header.html?raw';
+import footer from '../templates/partials/footer.html?raw';
+import { render } from '../lib/render';
+import { company } from '../config/company';
+interface Props { title: string; description: string; path: string; page?: string; quote?: string; schema?: object[]; noindex?: boolean; image?: string }
+const { page = 'inner', quote, ...seo } = Astro.props;
+// Stylesheets are imported by each page (home.css or inner.css) so the cascade order is fixed.
+const client = JSON.stringify({ whatsapp: company.whatsapp, email: company.email });
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-KE">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title>
+<Seo {...seo} />
 <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script is:inline set:html={headScript}></script>
 <slot name="head" />
 </head>
-<body id="top">
-<script is:inline set:html={bootScript}></script>
+<body id="top" data-page={page} data-quote={quote}>
+<a class="skip" href="#main">Skip to content</a>
+<slot name="start" />
+<Fragment set:html={render(defs)} />
+<div id="cur" aria-hidden="true"></div>
+<Fragment set:html={render(header)} />
 <slot />
+<Fragment set:html={render(footer)} />
+<script is:inline set:html={`window.TENEX=${client}`}></script>
+<script is:inline src="/js/site.js"></script>
+<slot name="end" />
 </body>
 </html>

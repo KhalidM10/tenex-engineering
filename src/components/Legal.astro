@@ -1,0 +1,17 @@
+---
+import '../styles/inner.css';
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import { company } from '../config/company';
+import { breadcrumbs, organization } from '../lib/seo';
+interface Props { path: string; title: string; description: string; updated: string }
+const { path, title, description, updated } = Astro.props;
+const crumbs = [{ name: 'Home', path: '/' }, { name: title, path }];
+---
+<Base path={path} title={title} description={description} schema={[organization(), breadcrumbs(crumbs)]}>
+<main id="main" class="pg legal">
+  <PageHero crumbs={crumbs} title={title} lede={`Last updated ${updated}`} tight />
+  {!company.legalApproved && <p class="draft blk" role="note"><strong>Draft.</strong> This page is waiting for review by {company.name} and must be approved before the site launches.</p>}
+  <article class="blk prose"><slot /></article>
+</main>
+</Base>

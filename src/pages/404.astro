@@ -1,0 +1,18 @@
+---
+import '../styles/inner.css';
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+---
+<Base path="/404/" title="Page not found" description="This page does not exist." noindex>
+<main id="main" class="pg nf">
+  <section class="ph noart nf-in">
+    <div class="tx">
+      <p class="cap nf-n" aria-hidden="true">404</p>
+      <h1>This page is not wired up</h1>
+      <p class="ser lede">The link may be old, or the address may have a typo.</p>
+      <div class="hacts"><a class="pill" href="/">Go to the homepage</a><a class="pill ghost" href="/services/">See our services</a></div>
+    </div>
+    <div class="fig"><Art name="lift" alt="A man climbing out of a lift stuck between floors" /></div>
+  </section>
+</main>
+</Base>

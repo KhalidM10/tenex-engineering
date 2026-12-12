@@ -30,7 +30,7 @@ Projects: a data model and template are built but never routed, linked or listed
 | 3 | Real pages, shared layout, header and footer | Yes | — |
 | 4 | About page and 7 service pages, new illustrations in the same style | Yes, with copy marked "pending approval" | Final copy approval; new illustrations need image credits (about 1 left) |
 | 5 | Licences component, unpublished | Yes | Licence documents |
-| 6 | Quote backend | Code yes, live no | Hosting account, email provider, DNS access |
+| 6 | Quote backend | **Moved to the end, with the other Cloudflare work (owner, 12 Dec)** | Hosting account, email provider, DNS access |
 | 7 | Technical and local SEO | Yes | Google Business Profile and Search Console access for submission |
 | 8 | Responsive and accessibility fixes | Yes | — |
 | 9 | Security headers, privacy policy, terms (drafts) | Drafts yes | Client and legal review; ODPC registration check |
@@ -73,3 +73,24 @@ Audit, baseline screenshots, rollback branch, plan. See `docs/AUDIT.md`.
 - Styles split into six files, behaviour moved to `public/js/home.js`, fonts served as cacheable files instead of base64.
 - **Visual parity:** legacy demo and new build screenshotted at 9 widths × 9 scroll positions with animations frozen at the same moment (`tools/parity.py`). 77 of 81 frames are identical (under 0.5% of pixels differ). The other 4 (max 6.1%) differ only in the swing angle of the hanging cards and window light timing, which depend on scroll physics, not layout. No JavaScript errors, no failed requests.
 - Not yet changed on purpose: no SEO tags, no new pages, illustration data still inline (phase 10).
+
+### Phases 3, 4 and 5, 12 Dec 2026: done (content awaiting approval)
+- 15 real pages with their own URLs: `/`, `/about/`, `/services/`, seven service pages, `/contact/`, `/request-quote/`, `/privacy-policy/`, `/terms-of-use/`, 404.
+- Shared layout: header, menu, quote sheet and footer come from `src/templates/partials/`; every page uses `src/layouts/Base.astro`. The menu now links to real pages; homepage sections still scroll in place behind the stripe transition.
+- Page-to-page transition: the logo's three stripes cover the screen, the next page loads behind them, and they carry on off screen. Skipped with reduced motion; restored correctly on browser back.
+- Service pages share one system but each has its own drawing and one piece of motion that belongs to the service: breakers trip on (electrical), a lift floor indicator rides beside the steps (lift installation), service items tick off (lift maintenance), a changeover switch hands the page to the generator (generators), the sun crosses the sky (solar PV), a thermometer fills (water heating), related services plug in (electrical engineering).
+- Contextual quotes: each service page preselects itself in the quote sheet, and "Request a quote" links pass `?service=` to the form.
+- Request-a-quote page: all fields from the brief, accessible validation with an error summary, privacy notice. Until the backend exists it hands the message to WhatsApp or email and never claims it was sent.
+- Licences component built and empty (renders nothing). Projects data model built and disabled.
+- SEO foundations added early: unique titles and descriptions, canonical URLs, Open Graph image, favicon and app icons, LocalBusiness / Service / BreadcrumbList structured data, sitemap, robots.txt. Every build is `noindex` unless built with `SITE_ENV=production`.
+- Skip-to-content link, focus kept inside open overlays, Escape closes them.
+- Draft privacy policy and terms with a visible "Draft" notice.
+
+**Checks run (headless Chromium, not real devices):**
+- Homepage parity against the approved baseline: 80 of 81 frames identical; the other differs only in a hanging card's swing angle.
+- No horizontal overflow and no clipped text on any page at 320, 360, 390, 430, 768, 1024, 1280 and 1920px.
+- No JavaScript errors or failed requests on any page.
+- axe-core (WCAG 2.2 A/AA + best practice): all inner pages clean once animations have settled. Homepage keeps its 2 known issues from the audit (statement words start faint; one heading level), left for phase 8 because fixing them touches the approved animation.
+- Interaction tests passed: menu → page transition, homepage anchors from inner pages, sheet preselect, changeover switch, form errors and success state, FAQ, skip link, focus trap, Escape, reduced-motion navigation.
+
+See `docs/CONTENT-REGISTER.md` for everything Tenex must approve.

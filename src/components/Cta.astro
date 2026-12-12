@@ -1,0 +1,15 @@
+---
+import { company } from '../config/company';
+interface Props { heading?: string; service?: string; text?: string }
+const { heading = 'Tell us about the job', service, text = 'We visit, then send drawings and a clear quote before any work starts.' } = Astro.props;
+const href = service ? `/request-quote/?service=${service}` : '/request-quote/';
+---
+<section class="cta dark">
+  <h2>{heading}</h2>
+  <p class="ser">{text}</p>
+  <div class="acts">
+    <a class="pill o" href={href}>Request a quote</a>
+    <a class="pill w" href={`tel:${company.phone}`}>Call {company.phoneDisplay}</a>
+    <a class="pill w" href={company.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</section>

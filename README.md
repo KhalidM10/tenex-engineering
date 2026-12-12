@@ -7,7 +7,8 @@ Corporate website for Tenex Engineering Limited. Built with [Astro](https://astr
 ```sh
 npm install
 npm run dev      # local preview at http://localhost:4321
-npm run build    # production files in dist/
+npm run build    # files in dist/, noindex by default
+SITE_ENV=production npm run build   # only for the live site: allows search indexing
 ```
 
 Node 20 or newer.
@@ -18,6 +19,14 @@ Node 20 or newer.
 |---|---|
 | `src/config/company.ts` | Company name, phone, email, address. Change contact details here only. |
 | `src/templates/home.html` | Homepage markup. `@@ART:name:alt@@` inserts an illustration; `{{field}}` inserts a company detail. |
+| `src/templates/partials/` | Header, menu, quote sheet and footer shared by every page |
+| `src/layouts/Base.astro` | Page shell: SEO, shared parts, scripts |
+| `src/pages/` | One file per page; service pages come from `src/data/services.ts` |
+| `src/data/services.ts` | Service page content (draft, awaiting approval) |
+| `src/data/licences.ts`, `partners.ts`, `projects.ts` | Licences (empty until verified), manufacturers, disabled project model |
+| `src/styles/home.css`, `inner.css` | Stylesheet entries; the import order is the cascade order |
+| `public/js/site.js` | Every page: page transition, menu, quote sheet, footer switch, service-page motion |
+| `public/js/quote.js` | Request-a-quote form |
 | `src/lib/art.ts` | Turns the traced illustration data into inline SVG |
 | `src/data/` | Traced illustration paths, building drawings, logo |
 | `src/styles/home/` | Homepage styles, in cascade order |

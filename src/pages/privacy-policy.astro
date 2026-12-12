@@ -1,0 +1,34 @@
+---
+import Legal from '../components/Legal.astro';
+import { company } from '../config/company';
+const ret = company.retention || 'a period Tenex will confirm before launch';
+---
+<Legal path="/privacy-policy/" title="Privacy policy" updated="12 December 2026"
+  description="How Tenex Engineering Limited collects and uses personal information sent through this website.">
+<h2>Who we are</h2>
+<p>This website belongs to {company.name}, {company.address.street}, {company.address.locality}, {company.address.countryName}; {company.postalFull}. We are responsible for the personal information described here. Contact us about privacy at <a href={`mailto:${company.email}`}>{company.email}</a> or {company.phoneDisplay}.</p>
+
+<h2>What we collect</h2>
+<p>We only collect what you choose to send us. When you request a quote or contact us, that can include your name, email address, phone number, company name, the building's location, and what you tell us about the job.</p>
+<p>At the moment the quote forms on this site do not send anything to our servers. They prepare a message that you send yourself, through WhatsApp or your email app. We receive it the same way as any other WhatsApp message or email.</p>
+<p>We do not use analytics, advertising or tracking cookies. The site uses your browser's session storage for one thing only: remembering, while you move between pages, to play the page transition. It contains no personal information and is cleared when you close the tab.</p>
+
+<h2>Why we use it</h2>
+<p>To reply to your enquiry, visit the site if you ask us to, prepare a quote, and carry out and look after work you agree with us. The lawful basis is taking steps at your request before entering into a contract, and performing that contract. We will not use your enquiry for marketing.</p>
+
+<h2>Who sees it</h2>
+<p>Our staff who handle enquiries and the work. Messages you send also pass through the services you use to send them, such as WhatsApp or your email provider, under their own privacy terms. The website is hosted by a third-party provider, whose servers may record technical information such as IP addresses in routine logs.</p>
+<p>We do not sell your information.</p>
+
+<h2>How long we keep it</h2>
+<p>We keep enquiry details for {ret}, and longer only where we must keep records for a contract, tax or legal reason.</p>
+
+<h2>How we protect it</h2>
+<p>Access is limited to people who need it to handle your enquiry or the work. The site is served over an encrypted connection.</p>
+
+<h2>Your rights</h2>
+<p>Under Kenya's Data Protection Act, 2019 you can ask to be told what personal information we hold about you, get a copy, have it corrected or deleted, and object to how we use it. Write to <a href={`mailto:${company.email}`}>{company.email}</a>. You can also complain to the Office of the Data Protection Commissioner.</p>
+
+<h2>Changes</h2>
+<p>If we change how we handle personal information, for example when the quote form starts sending enquiries directly, we will update this page first and change the date above.</p>
+</Legal>

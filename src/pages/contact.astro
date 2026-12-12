@@ -1,0 +1,31 @@
+---
+import '../styles/inner.css';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { company } from '../config/company';
+import { breadcrumbs, organization } from '../lib/seo';
+const path = '/contact/';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path }];
+---
+<Base path={path} title="Contact Tenex Engineering"
+  description={`Call ${company.phoneDisplay}, email ${company.email} or visit Tenex Engineering at ${company.address.street}, Nairobi.`}
+  schema={[organization(), breadcrumbs(crumbs)]}>
+<main id="main" class="pg">
+  <PageHero crumbs={crumbs} title="Contact" lede="Call, write or come and see us." art="phones" alt="A woman answering several phones at once" />
+  <section class="blk ct">
+    <h2 class="vh">Contact details</h2>
+    <ul class="rows big">
+      <li><a href={`tel:${company.phone}`}><span>Call</span><b class="ser">{company.phoneDisplay}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></li>
+      <li><a href={company.whatsapp} target="_blank" rel="noopener"><span>WhatsApp</span><b class="ser">{company.phoneDisplay}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></li>
+      <li><a href={`mailto:${company.email}`}><span>Email</span><b class="ser">{company.email}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></li>
+      <li><a href={company.mapsUrl} target="_blank" rel="noopener"><span>Visit</span><b class="ser">{company.address.street}, {company.address.locality}, {company.address.countryName}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></li>
+      <li><div><span>Post</span><b class="ser">{company.postalFull}</b></div></li>
+    </ul>
+  </section>
+  <section class="cta dark">
+    <h2>Need a price?</h2>
+    <p class="ser">Tell us about the building and the job, and we will come back to you.</p>
+    <div class="acts"><a class="pill o" href="/request-quote/">Request a quote</a></div>
+  </section>
+</main>
+</Base>

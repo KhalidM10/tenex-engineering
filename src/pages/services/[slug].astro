@@ -1,0 +1,92 @@
+---
+import '../../styles/inner.css';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Art from '../../components/Art.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { services, bySlug, type Service } from '../../data/services';
+import { partners } from '../../data/partners';
+import { breadcrumbs, service as svcSchema, organization } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const path = `/services/${s.slug}/`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: s.name, path }];
+const related = s.related.map(bySlug);
+const brands = s.slug.startsWith('lift') ? partners.filter((p) => p.field === 'Lifts') : s.slug === 'generators' ? partners.filter((p) => p.field === 'Generators') : [];
+const floors = ['G', '1', '2', '3', '4', '5'];
+---
+<Base path={path} title={s.title} description={s.description} quote={s.quoteValue}
+  schema={[organization(), svcSchema(s.name, s.description, path), breadcrumbs(crumbs)]}>
+<main id="main" class={`pg svc sig-${s.sig}`}>
+
+  <PageHero crumbs={crumbs} title={s.name} lede={s.lede} art={s.art} alt={s.artAlt}>
+    <div class="hacts"><a class="pill" href={`/request-quote/?service=${s.slug}`}>Request a quote</a><button class="pill ghost" data-open="sheet" aria-haspopup="dialog">Quick quote on WhatsApp</button></div>
+    {s.sig === 'sun' && <div slot="fig" class="sun" data-sig="sun" aria-hidden="true"><i></i></div>}
+  </PageHero>
+
+  <section class="blk prob">
+    <h2>What goes wrong</h2>
+    <div class="pr">
+      {s.second && <Art name={s.second.art} alt={s.second.alt} class="pr-art" />}
+      <ul>{s.problems.map((p) => <li data-lit><h3 class="ser">{p.h}</h3><p>{p.p}</p></li>)}</ul>
+    </div>
+  </section>
+
+  {s.sig === 'changeover' && (
+    <section class="blk co" id="changeover">
+      <div class="co-in">
+        <div>
+          <h2>When the mains go off</h2>
+          <p class="ser co-on">The building runs on mains power.</p>
+          <p class="ser co-off">The generator takes over.</p>
+          <p class="co-note">Throw the switch to see it.</p>
+        </div>
+        <button role="switch" aria-checked="false" aria-label="Mains power off"><span class="sm">Mains</span><i></i><span class="sm">Off</span></button>
+        <Art name="s3" alt="" class="co-art" />
+      </div>
+    </section>
+  )}
+
+  <section class="blk scope" data-sig={s.sig === 'breakers' || s.sig === 'checklist' ? s.sig : undefined}>
+    <h2>{s.sig === 'checklist' ? 'What a service covers' : 'What we do'}</h2>
+    <ul class="sc-list">
+      {s.scope.map((x, i) => <li data-lit style={`--i:${i}`}>
+        {s.sig === 'breakers' && <b class="brk" aria-hidden="true"></b>}
+        {s.sig === 'checklist' && <b class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></b>}
+        <span>{x}</span></li>)}
+    </ul>
+    <p class="note">Scope is confirmed for each job in the quote.</p>
+  </section>
+
+  <section class="blk who2">
+    <h2>Who it’s for</h2>
+    <ul>{s.forWho.map((w) => <li class="ser">{w}</li>)}</ul>
+  </section>
+
+  <section class={`blk proc${s.sig === 'floors' ? ' floors' : ''}${s.sig === 'thermo' ? ' thermo' : ''}`} data-sig={s.sig === 'floors' || s.sig === 'thermo' ? s.sig : undefined}>
+    <h2>How it works</h2>
+    <div class="pc-in">
+      {s.sig === 'floors' && <div class="flr" aria-hidden="true"><div class="flr-box"><svg viewBox="0 0 20 20"><path d="M10 3 18 16H2z"/></svg><span class="fl-no">G</span></div></div>}
+      {s.sig === 'thermo' && <div class="meter" aria-hidden="true"><div class="tube"><i></i></div><b>18°</b></div>}
+      <ol>{s.process.map((p, i) => <li data-floor={floors[i]} data-lit><span class="n sm">{s.sig === 'floors' ? `Floor ${floors[i]}` : `(0${i + 1})`}</span><h3 class="ser">{p.h}</h3><p>{p.p}</p></li>)}</ol>
+    </div>
+  </section>
+
+  {s.after && <section class="blk after"><h2>{s.after.h}</h2><p class="ser">{s.after.p}</p></section>}
+
+  {brands.length > 0 && <section class="blk brands"><h2>Manufacturers we work with</h2><ul>{brands.map((b) => <li class="cap">{b.name}</li>)}</ul></section>}
+
+  <Faq items={s.faq} />
+
+  <section class={`blk rel${s.sig === 'plugs' ? ' plugs' : ''}`}>
+    <h2>Related services</h2>
+    <ul>{related.map((r) => <li data-lit><a href={`/services/${r.slug}/`}><Art name={r.art} alt="" /><span class="ser">{r.name}</span>{s.sig === 'plugs' && <svg class="plug" viewBox="0 0 40 60" aria-hidden="true"><path d="M14 2v14M26 2v14M8 16h24v14a12 12 0 0 1-24 0zM20 42v16"/></svg>}</a></li>)}</ul>
+  </section>
+
+  <Cta service={s.slug} heading={`Talk to us about ${s.short.toLowerCase()}`} />
+</main>
+</Base>

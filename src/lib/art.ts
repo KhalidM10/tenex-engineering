@@ -36,7 +36,8 @@ export function drawing(name: string, alt: string): string {
   const o = A[name];
   if (!o) throw new Error(`Unknown illustration: ${name}`);
   const vb = `viewBox="0 0 ${o.w} ${o.h}"`;
-  return `<div class="art a-${name}" role="img" aria-label="${alt}">` + svg('la', vb, o.wt ?? '') + svg('lo', vb, o.o, extras[name] ?? '') + svg('lk', vb, o.k) + '</div>';
+  const label = alt ? `role="img" aria-label="${alt}"` : 'aria-hidden="true"';
+  return `<div class="art a-${name}" ${label}>` + svg('la', vb, o.wt ?? '') + svg('lo', vb, o.o, extras[name] ?? '') + svg('lk', vb, o.k) + '</div>';
 }
 
 export const building = (name: string): string => {

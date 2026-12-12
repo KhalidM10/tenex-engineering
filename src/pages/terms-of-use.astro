@@ -1,0 +1,23 @@
+---
+import Legal from '../components/Legal.astro';
+import { company } from '../config/company';
+---
+<Legal path="/terms-of-use/" title="Terms of use" updated="12 December 2026"
+  description="Terms for using the Tenex Engineering Limited website.">
+<h2>About these terms</h2>
+<p>This website is run by {company.name}. By using it, you agree to these terms.</p>
+<h2>Information on this site</h2>
+<p>The site describes our services in general terms. It is not an offer, a quote or technical advice for a particular building. The scope, price and timing of any work are set only in a written quote or contract with us.</p>
+<h2>Quotes and enquiries</h2>
+<p>Sending an enquiry does not create a contract. We will reply with questions or a quote, which you are free to accept or not.</p>
+<h2>Illustrations and content</h2>
+<p>The illustrations, text and design of this site belong to {company.name} or are used with permission. Please do not copy them without asking. Manufacturer names belong to their owners.</p>
+<h2>Links</h2>
+<p>Links to other sites, such as maps or WhatsApp, are provided for convenience. We are not responsible for their content.</p>
+<h2>Liability</h2>
+<p>We work to keep the site accurate and available, but cannot promise it will always be either. Nothing in these terms limits liability that cannot be limited under Kenyan law.</p>
+<h2>Law</h2>
+<p>These terms are governed by the laws of Kenya.</p>
+<h2>Contact</h2>
+<p><a href={`mailto:${company.email}`}>{company.email}</a>, {company.phoneDisplay}, {company.postalFull}.</p>
+</Legal>

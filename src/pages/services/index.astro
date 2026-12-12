@@ -1,0 +1,36 @@
+---
+import '../../styles/inner.css';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Art from '../../components/Art.astro';
+import Cta from '../../components/Cta.astro';
+import { services } from '../../data/services';
+import { breadcrumbs, organization } from '../../lib/seo';
+const path = '/services/';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path }];
+---
+<Base path={path} title="Electrical, lift, generator and solar services"
+  description="Tenex Engineering services in Nairobi and Kenya: electrical installation, lift procurement, installation and maintenance, generators, solar PV, solar water heating and related electrical engineering."
+  schema={[organization(), breadcrumbs(crumbs)]}>
+<main id="main" class="pg">
+  <PageHero crumbs={crumbs} title="What we do" lede="Electrical, lifts, generators and solar, all from one team." art="s6" alt="A hand holding a bouquet of cables and plugs" />
+  <section class="blk svl">
+    <h2 class="vh">All services</h2>
+    <ol>
+      {services.map((s, i) => (
+        <li data-lit><a href={`/services/${s.slug}/`}>
+          <span class="n sm">(0{i + 1})</span>
+          <Art name={s.art} alt="" />
+          <span class="t"><span class="ser">{s.name}</span><span class="d">{s.lede}</span></span>
+          <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>
+        </a></li>
+      ))}
+    </ol>
+  </section>
+  <section class="blk why1">
+    <h2>Why one team</h2>
+    <p class="ser">No chasing five contractors. No gaps between their jobs. No guessing who to call.</p>
+  </section>
+  <Cta />
+</main>
+</Base>

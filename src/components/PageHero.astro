@@ -1,0 +1,15 @@
+---
+import Art from './Art.astro';
+interface Props { crumbs: { name: string; path: string }[]; title: string; lede: string; art?: string; alt?: string; tight?: boolean }
+const { crumbs, title, lede, art, alt = '', tight = false } = Astro.props;
+const lw = Math.max(...title.split(/\s+/).map((w) => w.length));
+---
+<section class:list={['ph', { tight, noart: !art }]}>
+  <div class="tx">
+    <nav class="crumb sm" aria-label="Breadcrumb"><ol>{crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}</ol></nav>
+    <h1 style={`--lw:${lw}`}>{title}</h1>
+    <p class="ser lede">{lede}</p>
+    <slot />
+  </div>
+  {art && <div class="fig"><slot name="fig" /><Art name={art} alt={alt} /></div>}
+</section>

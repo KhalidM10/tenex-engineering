@@ -1,6 +1,6 @@
 /* Homepage behaviour: loader, scroll storytelling, menu, quote sheet, footer switch. Plain JS, no dependencies. */
 {
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lp=(a,b,t)=>a+(b-a)*t;
 const eOut=t=>1-Math.pow(1-t,3),eIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eBack=t=>1+2.1*Math.pow(t-1,3)+1.1*Math.pow(t-1,2);
 let sd=29;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
@@ -46,7 +46,7 @@ const und=$$('#why li path,.num path');und.forEach(p=>p.style.strokeDasharray='1
 function undFx(vh){und.forEach(p=>{const r=p.closest('li,.num').getBoundingClientRect();p.style.strokeDashoffset=RM?0:1-cl((vh*.74-r.top)/(vh*.2))})}
 
 /* ── footer ── */
-const foot=$('#foot');
+
 
 /* ── who it's for: hung on a power line, pushed by the scroll ── */
 const who=$('#who'),why=$('#why'),hgs=$$('.hg').map((h,i)=>({h,c:h.querySelector('.tc'),s:h.querySelector(':scope>svg'),p:h.querySelector(':scope>svg path'),a:0,v:0,d:i%2?-1:1}));let sY=scrollY,sV=0,lT=0;
@@ -68,18 +68,10 @@ function goFx(vh){const r=go.getBoundingClientRect(),u=-r.top/vh,m=Math.hypot(in
 const st=$('#st'),sth=$('#sth'),all=$('#all');sth.innerHTML=sth.textContent.split(' ').map(w=>`<span class="wd">${w}</span>`).join(' ');const wds=$$('#st .wd');
 function stFx(vh){const r=st.getBoundingClientRect(),p=cl((-r.top+vh*.2)/(vh*1.25));wds.forEach((w,i)=>w.style.opacity=lp(.1,1,cl(p*(wds.length+3)-i)));const k=cl(1-all.getBoundingClientRect().top/vh);sth.style.transform=`scale(${1-.12*k})`;sth.style.opacity=1-k*.5}
 
-/* ── footer switch ── */
-const swt=$('#swt'),flip=v=>{swt.setAttribute('aria-checked',v);foot.classList.toggle('on',v)};swt.addEventListener('click',()=>flip(swt.getAttribute('aria-checked')!=='true'));let lit=0;new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!lit){lit=1;o.disconnect();setTimeout(()=>flip(true),550)}}),{threshold:.7}).observe($('.wall'));$('.up').addEventListener('click',()=>sweep(()=>scrollTo(0,0)));
 function layout2(){wheelLay();whoLay();who.style.top=RM?'':Math.min(0,innerHeight-who.offsetHeight)+'px'}
 
-/* ── menu and quote ── */
-let back=null;const open=id=>{back=document.activeElement;$('#'+id).classList.add('on');root.classList.add('lock');setTimeout(()=>$('#'+id+' .x').focus({preventScroll:true}),60)},shut=()=>{$$('.ov.on').forEach(o=>o.classList.remove('on'));root.classList.remove('lock');back&&back.focus({preventScroll:true})};
-$$('[data-open]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.open)));$$('.ov .x').forEach(b=>b.addEventListener('click',shut));addEventListener('keydown',e=>e.key==='Escape'&&shut());
-$$('#menu nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=a.getAttribute('href');sweep(()=>{shut();who.style.position='relative';const wt=who.style.top;who.style.top='0';const y=q=>$(q).getBoundingClientRect().top+scrollY;scrollTo(0,RM?y(t):t==='#pain'?one.offsetTop+H*2.2:t==='#how'?y(t)+H*.75:t==='#what'?y(t)+H*.9:t==='#who'?y('#sc')+H*1.1:t==='#foot'?y(t)-40:y(t));who.style.position='';who.style.top=wt})}));
-const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
-function mk(){const n=$$('#qf input:checked').map(i=>i.value),w=$('#wh').value.trim(),m=$('#nm').value.trim(),s=`Hello Tenex${m?`, this is ${m}`:''}. I need a quote for ${n.length?list(n):'some electrical work'}${w?`. Where: ${w}`:''}.`;$('#brief').textContent='“'+s+'”';$('#wa').href=TENEX.whatsapp+'?text='+encodeURIComponent(s);$('#em').href='mailto:'+TENEX.email+'?subject='+encodeURIComponent('Quote request')+'&body='+encodeURIComponent(s)}
-mk();$('#qf').addEventListener('input',mk);$('#qf').addEventListener('submit',e=>e.preventDefault());
-
+/* ── menu links that point at homepage sections scroll there behind the stripes (called by site.js) ── */
+window.homeScroll=t=>{who.style.position='relative';const wt=who.style.top;who.style.top='0';const y=q=>$(q).getBoundingClientRect().top+scrollY;scrollTo(0,RM?y(t):t==='#pain'?one.offsetTop+H*2.2:t==='#how'?y(t)+H*.75:t==='#what'?y(t)+H*.9:t==='#who'?y('#sc')+H*1.1:t==='#foot'?y(t)-40:y(t));who.style.position='';who.style.top=wt};
 /* ── opening: the stripes light one by one, then sweep the page open at the logo's own angle ── */
 function boot(){const b=$('#boot'),rn=$('#rn'),fr=[...rn.children],cb=$('#cb path'),pc=$('#pc'),t0=performance.now();let rd=false,k=0,last=t0,fi=-1,out=0;Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,2400))]).then(()=>rd=true);
  const w=rn.offsetWidth,h=rn.offsetHeight,top=rn.offsetTop,vw=innerWidth;let x=-w*1.05;
@@ -89,9 +81,6 @@ function boot(){const b=$('#boot'),rn=$('#rn'),fr=[...rn.children],cb=$('#cb pat
   if(out<300)return requestAnimationFrame(go);
   const ws=['#1f2129','#ffffff','#e8e9ea'].map(c=>{const d=document.createElement('div');d.className='wipe';d.style.background=c;b.append(d);return d}),t1=performance.now();
   (function sw(n){const u=n-t1;out+=16;x+=vw*.03;rn.style.transform=`translate3d(${x}px,0,0)`;fr.forEach((d,i)=>d.classList.toggle('f',i===Math.floor((n-t0)/78)%6));ws.forEach((d,i)=>{const e=eIO(cl((u-i*110)/720));d.style.transform=`translateX(${lp(-210,0,e)}vw) skewX(-38deg)`});if(u<940)return requestAnimationFrame(sw);root.classList.remove('boot');b.style.display='block';b.style.cssText+='position:fixed;inset:0;z-index:90;overflow:hidden;transition:opacity .2s;opacity:0;pointer-events:none';setTimeout(()=>b.remove(),230);setTimeout(()=>$('#fig .art').classList.add('on'),950)})(t1)})(t0)}
-
-/* ── moving between pages: the stripes sweep across, the page changes behind them ── */
-const cur=$('#cur');function sweep(fn){if(RM)return fn();cur.style.visibility='visible';cur.innerHTML='';const c=['#1f2129','#e7672a','#ffffff'].map(x=>{const d=document.createElement('div');d.className='wipe';d.style.background=x;cur.append(d);return d});const D=1500;c.forEach((d,i)=>d.animate([{transform:'translateX(-210vw) skewX(-38deg)',easing:'cubic-bezier(.65,0,.25,1)'},{transform:'translateX(0) skewX(-38deg)',offset:.46},{transform:'translateX(0) skewX(-38deg)',offset:.5,easing:'cubic-bezier(.65,0,.25,1)'},{transform:'translateX(210vw) skewX(-38deg)'}],{duration:D-240,delay:i*80,fill:'both'}));setTimeout(()=>{root.style.scrollBehavior='auto';fn();requestAnimationFrame(()=>root.style.scrollBehavior='')},700);setTimeout(()=>{cur.style.visibility='hidden';cur.innerHTML=''},D+260)}
 
 /* ── loop ── */
 const see=(e,vh)=>{const r=e.getBoundingClientRect();return r.top<vh+200&&r.bottom>-200};let W0=0,H0=0;
