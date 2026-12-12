@@ -11,5 +11,5 @@ const lw = Math.max(...title.split(/\s+/).map((w) => w.length));
     <p class="ser lede">{lede}</p>
     <slot />
   </div>
-  {art && <div class="fig"><slot name="fig" /><Art name={art} alt={alt} /></div>}
+  {art && <div class="fig"><slot name="fig" /><Art name={art} alt={alt} eager /></div>}
 </section>

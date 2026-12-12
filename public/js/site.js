@@ -27,6 +27,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a|
   if(u.pathname===here&&!u.hash&&u.search===location.search)return;
   e.preventDefault();leave(u.href)});
 
+/* ── drawings below the fold load their paths shortly before they scroll into view ── */
+const fill=a=>{a.querySelectorAll('use[data-href]').forEach(u=>{u.setAttribute('href',u.dataset.href);u.removeAttribute('data-href')});a.removeAttribute('data-lazy')};
+if('IntersectionObserver' in window){const lz=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fill(e.target);lz.unobserve(e.target)}}),{rootMargin:'150% 0px 150% 0px'});$$('[data-lazy]').forEach(a=>lz.observe(a))}else $$('[data-lazy]').forEach(fill);
+addEventListener('beforeprint',()=>$$('[data-lazy]').forEach(fill));
+
 /* ── menu and quote sheet ── */
 let back=null;
 const open=id=>{back=document.activeElement;$('#'+id).classList.add('on');root.classList.add('lock');setTimeout(()=>$('#'+id+' .x').focus({preventScroll:true}),60)},

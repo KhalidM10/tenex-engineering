@@ -1,7 +1,7 @@
 ---
 import { drawing } from '../lib/art';
-interface Props { name: string; alt: string; class?: string }
-const { name, alt, class: cls } = Astro.props;
-const html = drawing(name, alt).replace('class="art ', `class="art ${cls ?? ''} `);
+interface Props { name: string; alt: string; class?: string; eager?: boolean }
+const { name, alt, class: cls, eager = false } = Astro.props;
+const html = drawing(name, alt, eager).replace('class="art ', `class="art ${cls ?? ''} `);
 ---
 <Fragment set:html={html} />

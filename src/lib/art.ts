@@ -14,6 +14,10 @@ const A = art as unknown as Record<string, Layer> & { hero: Hero };
 const svg = (cls: string, vb: string, d: string | undefined, extra = '', par = 'xMidYMid') =>
   `<svg class="${cls}" ${vb} preserveAspectRatio="${par} meet" aria-hidden="true">` + (d ? `<path d="${d}"/>` : '') + extra + '</svg>';
 
+/** A layer that points at /art/<name>.svg instead of carrying its paths. site.js sets href when the drawing nears the screen. */
+const lazySvg = (cls: string, vb: string, name: string, layer: string, has: boolean, extra = '') =>
+  `<svg class="${cls}" ${vb} preserveAspectRatio="xMidYMid meet" aria-hidden="true">` + (has ? `<use data-href="/art/${name}.svg#${layer}"/>` : '') + extra + '</svg>';
+
 /** The hero engineer is split into body, head and plug so each can move on its own. */
 function hero(alt: string): string {
   const o = A.hero, vb = `viewBox="0 0 ${o.w} ${o.h}"`, p = 'xMaxYMax';
@@ -31,14 +35,29 @@ const extras: Record<string, string> = {
   bill: '<circle cx="628" cy="214" r="137"/>',
 };
 
-export function drawing(name: string, alt: string): string {
+/**
+ * eager: paths inline (use above the fold). Otherwise the layers reference /art/<name>.svg,
+ * fetched shortly before the drawing scrolls into view, and cached across pages.
+ */
+export function drawing(name: string, alt: string, eager = false): string {
   if (name === 'hero') return hero(alt);
   const o = A[name];
   if (!o) throw new Error(`Unknown illustration: ${name}`);
   const vb = `viewBox="0 0 ${o.w} ${o.h}"`;
   const label = alt ? `role="img" aria-label="${alt}"` : 'aria-hidden="true"';
-  return `<div class="art a-${name}" ${label}>` + svg('la', vb, o.wt ?? '') + svg('lo', vb, o.o, extras[name] ?? '') + svg('lk', vb, o.k) + '</div>';
+  const open = `<div class="art a-${name}" ${label}${eager ? '' : ' data-lazy'}>`;
+  if (eager) return open + svg('la', vb, o.wt ?? '') + svg('lo', vb, o.o, extras[name] ?? '') + svg('lk', vb, o.k) + '</div>';
+  return open + lazySvg('la', vb, name, 'la', !!o.wt) + lazySvg('lo', vb, name, 'lo', true, extras[name] ?? '') + lazySvg('lk', vb, name, 'lk', true) + '</div>';
 }
+
+/** The standalone file for one drawing: three paths with ids, no fill, so the page's CSS colours them. */
+export function drawingFile(name: string): string {
+  const o = A[name];
+  const p = (id: string, d?: string) => (d ? `<path id="${id}" d="${d}"/>` : '');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${o.w} ${o.h}">${p('la', o.wt)}${p('lo', o.o)}${p('lk', o.k)}</svg>`;
+}
+
+export const drawingNames = (): string[] => Object.keys(A).filter((k) => k !== 'hero' && !/^r\d$/.test(k));
 
 export const building = (name: string): string => {
   const b = (buildings as Record<string, string>)[name];
