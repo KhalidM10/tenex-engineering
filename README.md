@@ -11,7 +11,7 @@ npm run build    # files in dist/, noindex by default
 SITE_ENV=production npm run build   # only for the live site: allows search indexing
 ```
 
-Node 20 or newer.
+Node 22.12 or newer. Copy `.env.example` to `.env` for local settings; never commit real values.
 
 ## Where things live
 
@@ -36,6 +36,18 @@ Node 20 or newer.
 | `docs/` | Audit, plan, baseline screenshots |
 | `tools/make_preview.py` | Copies `dist/` with relative links, for previews not served from a domain root |
 | `tools/parity.py` | Screenshot comparison of the legacy demo against the new build |
+
+## Documentation
+
+Start with `docs/HANDOVER.md`. Architecture: `docs/ARCHITECTURE.md`. Deploying: `docs/DEPLOYMENT.md`. Open items: `docs/OUTSTANDING.md`. Launch criteria: `docs/READINESS-CHECKLIST.md`.
+
+## Tests
+
+```sh
+npm run lint && npm run check
+npm run build && npm test     # Playwright: pages, SEO, links, behaviour, accessibility, widths, visual, quote backend
+npx lhci autorun               # Lighthouse thresholds
+```
 
 ## Branches
 

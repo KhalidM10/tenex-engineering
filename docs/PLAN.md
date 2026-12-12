@@ -94,3 +94,14 @@ Audit, baseline screenshots, rollback branch, plan. See `docs/AUDIT.md`.
 - Interaction tests passed: menu → page transition, homepage anchors from inner pages, sheet preselect, changeover switch, form errors and success state, FAQ, skip link, focus trap, Escape, reduced-motion navigation.
 
 See `docs/CONTENT-REGISTER.md` for everything Tenex must approve.
+
+### Phases 7–11 and documents, 12 Dec 2026: done (Cloudflare items wait, by owner's choice)
+- **Phase 10, speed:** drawings below the fold load on demand from `/art/*.svg`. Homepage first load 855 KB → 167 KB transferred; mobile Lighthouse 67 → 99; LCP 5.2 s → 1.6–1.8 s. Details: `PERFORMANCE.md`.
+- **Phase 8, accessibility:** axe 0 violations on all pages (homepage had 2); keyboard pass at 390 and 1024 px. Statement words now start at 50% for contrast. Details: `ACCESSIBILITY.md`.
+- **Phase 9, security:** CSP with inline-script hashes and the full header set, generated at build; Dependabot; npm audit in CI; Astro 7 upgrade cleared critical/high advisories. ODPC guidance for Tenex. Details: `SECURITY.md`.
+- **Phase 7, SEO:** production build scores SEO 100; sitemap, robots, structured data tested; Search Console / Business Profile steps. Details: `SEO.md`.
+- **Phase 11, tests:** 158 Playwright tests (pages, SEO, links, behaviour, axe, 9 widths, reduced motion, visual), Lighthouse CI thresholds, lint and type checks, GitHub Actions. Details: `TESTING.md`.
+- **Phase 6 code (deployment waits):** quote backend with validation, Turnstile, rate limit, duplicates, references and emails; 10 unit tests and 12 browser tests with stand-ins. Off until `PUBLIC_ENQUIRY_API=true`.
+- **Documents:** `ARCHITECTURE.md`, `DEPLOYMENT.md` (incl. domain and DNS), `TESTING.md`, `PERFORMANCE.md`, `ACCESSIBILITY.md`, `SEO.md`, `SECURITY.md`, `OUTSTANDING.md`, `READINESS-CHECKLIST.md`, `HANDOVER.md`, `MAINTENANCE.md`, `.env.example`.
+
+**Next: Cloudflare account setup (phase 12), then the live quote test, client approval (13) and go-live (14).**

@@ -64,6 +64,8 @@ No horizontal overflow at any of the 9 baseline widths. No JavaScript errors at 
 
 ## 6. Issues, by priority
 
+> Status, 12 Dec 2026: items 1–11 are fixed except the quote backend going live (item 3, waits for Cloudflare) and the idle animation loop (item 11, deferred). See `PLAN.md` progress log.
+
 **Must fix before production**
 
 1. Source and build pipeline missing from the repo (section 2).
