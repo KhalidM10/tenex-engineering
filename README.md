@@ -34,6 +34,7 @@ Node 20 or newer.
 | `public/fonts/` | Montserrat and Instrument Serif (both SIL Open Font License) |
 | `legacy/index.html` | The approved single-file demo, kept as the visual reference |
 | `docs/` | Audit, plan, baseline screenshots |
+| `tools/make_preview.py` | Copies `dist/` with relative links, for previews not served from a domain root |
 | `tools/parity.py` | Screenshot comparison of the legacy demo against the new build |
 
 ## Branches
