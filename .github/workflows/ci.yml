@@ -22,6 +22,8 @@ jobs:
       - run: npm run check
       - name: Build (staging, noindex)
         run: npm run build
+      - name: Build with the server quote form switched on (for its browser tests)
+        run: npm run build:api-test
       - run: npx playwright install --with-deps chromium
       - name: Browser tests
         run: npx playwright test --ignore-snapshots
