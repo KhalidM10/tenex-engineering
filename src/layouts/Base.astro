@@ -1,0 +1,21 @@
+---
+/** Shared document shell. SEO metadata is added in phase 7. */
+import bootScript from '../scripts/boot.inline.js?raw';
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<slot name="head" />
+</head>
+<body id="top">
+<script is:inline set:html={bootScript}></script>
+<slot />
+</body>
+</html>

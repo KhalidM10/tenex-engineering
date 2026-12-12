@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { renderHome } from '../lib/home';
+import { company } from '../config/company';
+import '../styles/home/01-base.css';
+import '../styles/home/02-menu-quote.css';
+import '../styles/home/03-hero-problems.css';
+import '../styles/home/04-story-who.css';
+import '../styles/home/05-why-what-go.css';
+import '../styles/home/06-footer.css';
+const body = renderHome();
+const client = JSON.stringify({ whatsapp: company.whatsapp, email: company.email });
+---
+<Base title="Tenex Engineering">
+  <Fragment set:html={body} />
+  <script is:inline set:html={`window.TENEX=${client}`}></script>
+  <script is:inline src="/js/home.js"></script>
+</Base>

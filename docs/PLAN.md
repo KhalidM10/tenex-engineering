@@ -40,12 +40,12 @@ Projects: a data model and template are built but never routed, linked or listed
 | 13 | Client content approval | No | Tenex |
 | 14 | Production on tenexeng.co.ke | No | Domain/DNS access, written go-ahead |
 
-## Decisions needed from the owner
+## Owner decisions (12 Dec 2026, Khalid Rabe)
 
-1. Approve Astro + TypeScript.
-2. Approve Cloudflare Pages, and who owns the account (ideally Tenex, with developer access).
-3. Approve Resend (or name another email provider), and who controls DNS for tenexeng.co.ke.
-4. Partners: does Tenex hold authorised partnerships with KONE, Cummins, Perkins, HP and Lenovo, in writing?
+1. Framework: **Astro + TypeScript** approved.
+2. Hosting: **Cloudflare Pages** approved. Account owner still to be set up (ideally Tenex, with developer access).
+3. DNS and email for tenexeng.co.ke: **controlled by Tenex**; access can be arranged. Email provider still to confirm (Resend recommended).
+4. Partners: **KONE, Cummins and Perkins** have written agreements with Tenex. **HP and Lenovo are removed.** Keep copies of the agreements on file before launch.
 
 ## Client content register (open items)
 
@@ -55,9 +55,21 @@ Projects: a data model and template are built but never routed, linked or listed
 | Service scope per service | Needs approval; draft copy will be marked |
 | EPRA / NCA licence numbers, classes, expiry, documents | Not supplied |
 | Reviews | Not supplied |
-| Partners | Names supplied; authorisation not confirmed |
+| Partners | KONE, Cummins, Perkins confirmed by owner as written agreements; copies to keep on file. HP, Lenovo removed |
 | Projects | Not supplied; feature disabled |
 | Opening hours, service area | Not supplied; not published |
 | Office map pin | Not supplied; address search link only |
 | WhatsApp on +254 722 470 949 | Not confirmed |
 | Privacy contact, data retention period | Not supplied |
+
+## Progress log
+
+### Phase 1, 12 Dec 2026: done
+Audit, baseline screenshots, rollback branch, plan. See `docs/AUDIT.md`.
+
+### Phase 2, 12 Dec 2026: done
+- Source moved into the repo; site now builds with Astro 5 + TypeScript (`npm run build`).
+- Company details centralised in `src/config/company.ts`; the homepage and its script read from it.
+- Styles split into six files, behaviour moved to `public/js/home.js`, fonts served as cacheable files instead of base64.
+- **Visual parity:** legacy demo and new build screenshotted at 9 widths × 9 scroll positions with animations frozen at the same moment (`tools/parity.py`). 77 of 81 frames are identical (under 0.5% of pixels differ). The other 4 (max 6.1%) differ only in the swing angle of the hanging cards and window light timing, which depend on scroll physics, not layout. No JavaScript errors, no failed requests.
+- Not yet changed on purpose: no SEO tags, no new pages, illustration data still inline (phase 10).
