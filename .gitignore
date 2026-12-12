@@ -7,3 +7,7 @@ dist/
 .DS_Store
 
 preview/
+playwright-report/
+test-results/
+.lighthouseci/
+dist-api/

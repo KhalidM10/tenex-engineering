@@ -240,3 +240,7 @@ body:not([data-page=home]) #foot{margin-top:60px}
 /* homepage: service card titles link to their pages without changing the look */
 .sv h3 a{color:inherit}.sv h3 a::after{content:"";position:absolute;inset:0;z-index:1}.sv{cursor:pointer}
 @media(hover:hover){.sv.on h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
+.qf2 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.qf2 .cf-turnstile{margin:0 0 20px}
+.qf2 .status{margin-top:14px;font-size:15px;color:#fff}.qf2 .status:empty{display:none}
+.qf2 button[aria-busy=true]{opacity:.7;cursor:progress}

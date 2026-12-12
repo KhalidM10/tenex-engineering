@@ -32,14 +32,18 @@ export default function headers() {
             hashes.add(`'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
           }
         }
+        // The quote form's spam check (Cloudflare Turnstile) is allowed only when the server form is switched on.
+        const api = process.env.PUBLIC_ENQUIRY_API === 'true';
+        const cf = api ? ' https://challenges.cloudflare.com' : '';
         const csp = [
           "default-src 'self'",
-          `script-src 'self' ${[...hashes].sort().join(' ')}`,
+          `script-src 'self'${cf} ${[...hashes].sort().join(' ')}`,
           "style-src 'self' 'unsafe-inline'",
           "img-src 'self' data:",
           "font-src 'self'",
           "connect-src 'self'",
-          "form-action 'self' https://wa.me",
+          `frame-src ${api ? 'https://challenges.cloudflare.com' : "'none'"}`,
+          "form-action 'self'",
           "frame-ancestors 'none'",
           "base-uri 'none'",
           "object-src 'none'",

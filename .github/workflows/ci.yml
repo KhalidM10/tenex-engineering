@@ -1,0 +1,42 @@
+name: CI
+on:
+  push:
+    branches: [production-upgrade, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Dependency audit (fails on high or critical)
+        run: npm run audit
+      - run: npm run lint
+      - run: npm run check
+      - name: Build (staging, noindex)
+        run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Browser tests
+        run: npx playwright test --ignore-snapshots
+      - name: Lighthouse
+        run: npx lhci autorun
+      - name: Production build is indexable
+        run: |
+          npm run build:production
+          grep -q 'index, follow' dist/index.html
+          grep -q 'Sitemap: https://tenexeng.co.ke/sitemap-index.xml' dist/robots.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            playwright-report/
+            .lighthouseci/
+          retention-days: 14

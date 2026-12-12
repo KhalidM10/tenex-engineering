@@ -7,6 +7,8 @@ import { services } from '../data/services';
 import { breadcrumbs, organization } from '../lib/seo';
 const path = '/request-quote/';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Request a quote', path }];
+const api = import.meta.env.PUBLIC_ENQUIRY_API === 'true' && !!import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const types = ['New installation', 'Maintenance and servicing', 'Engineering upgrade', 'Equipment replacement', 'Site assessment', 'Tender or procurement enquiry', 'General technical consultation'];
 ---
 <Base path={path} title="Request a quote"
@@ -15,7 +17,7 @@ const types = ['New installation', 'Maintenance and servicing', 'Engineering upg
 <main id="main" class="pg">
   <PageHero crumbs={crumbs} title="Request a quote" lede="Tell us about the building and the job." art="plan" alt="Hands drawing a building plan" tight />
   <section class="blk qf2 dark">
-    <form id="rq" novalidate data-wa={company.whatsapp} data-email={company.email}>
+    <form id="rq" novalidate data-wa={company.whatsapp} data-email={company.email} data-api={api ? '1' : undefined}>
       <div id="errs" class="errs" role="alert" tabindex="-1" hidden><h2 class="sm">Please check these fields</h2><ul></ul></div>
       <p class="req"><span aria-hidden="true">*</span> Required</p>
       <fieldset>
@@ -39,9 +41,13 @@ const types = ['New installation', 'Maintenance and servicing', 'Engineering upg
         <label><input type="radio" name="contact" value="WhatsApp"><span>WhatsApp</span></label>
       </fieldset>
       <p class="pn">We use these details only to reply to this enquiry and prepare a quote. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+      <div class="hp" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+      {api && <div class="cf-turnstile" data-sitekey={siteKey} data-theme="dark" data-size="flexible"></div>}
       <div class="send">
-        <button class="pill o" type="submit">Check and send</button>
+        <button class="pill o" type="submit">{api ? 'Send enquiry' : 'Check and send'}</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
       </div>
+      {api && <div id="done" class="ready" hidden tabindex="-1"><h2 class="cap">Thank you</h2><p class="ser">We have your enquiry. Your reference is <strong id="ref"></strong>. <span id="ack"></span></p></div>}
       <div id="ready" class="ready" hidden tabindex="-1">
         <h2 class="cap">Ready to send</h2>
         <p class="ser">Choose how to send it. Your message opens in WhatsApp or your email app, and nothing is sent until you press send there.</p>
@@ -54,5 +60,6 @@ const types = ['New installation', 'Maintenance and servicing', 'Engineering upg
     <p class="ser"><a class="u" href={`tel:${company.phone}`}>{company.phoneDisplay}</a></p>
   </section>
 </main>
+{api && <script slot="end" is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script slot="end" is:inline src="/js/quote.js"></script>
 </Base>
